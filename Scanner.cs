@@ -57,10 +57,10 @@ class Program
                 Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.WriteLine("This scanner is designed to detect suspicious files and potential threats on your system.");
                 Console.WriteLine("It scans folders for files that may contain malicious content or exhibit unusual behavior.");
-                Console.WriteLine("This scanner only checks file metadata and does not inspect file contents.")
+                Console.WriteLine("This scanner only checks file metadata and does not inspect file contents.");
                 Console.WriteLine("Please note that this is just a scanner and every suspicious file does not mean that it is a malware.");
                 Console.WriteLine("Always verify the files before taking any action.");
-                Console.WriteLine("Yellow meaans low risk and red means high risk.");
+                Console.WriteLine("Yellow means low risk and red means high risk.");
                 Console.SetCursorPosition(0, 7);
                 Console.WriteLine("Press any key to return to the main menu...");
                 Console.ForegroundColor = ConsoleColor.Blue;
@@ -160,7 +160,6 @@ class Program
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads"),
-            Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
             Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
@@ -305,7 +304,7 @@ class Program
     {
         Console.Clear();
         Console.WriteLine("Enter or drag the file to scan: ");
-        string filePath = Console.ReadLine() ?? string.Empty;
+        string filePath = (Console.ReadLine() ?? string.Empty).Trim().Trim('"');
 
         if (string.IsNullOrWhiteSpace(filePath))
         {
@@ -320,18 +319,34 @@ class Program
             return;
         }
 
-        int suspicionLevel = 0;
+                int suspicionLevel = 0;
 
-        suspicionLevel += ContainsSuspiciousKeywords(filePath);
+                suspicionLevel += ContainsSuspiciousKeywords(filePath);
 
-        if (HasStrangeStructureOrAnomalies(filePath))
-           {
-             suspicionLevel++;
-        }
-        if (doubleExtension(filePath))
-        {
-            suspicionLevel += 2;
-        }
+
+                if (HasStrangeStructureOrAnomalies(filePath))
+                {
+                    suspicionLevel++;
+                }
+
+                if (doubleExtension(filePath))
+                {
+                    suspicionLevel += 2;
+                }
+
+                if (suspicionLevel == 1)
+                {
+                    Console.ForegroundColor = ConsoleColor.Yellow;
+                    Console.WriteLine("This file is suspicous: " + filePath);
+                    Console.ForegroundColor = ConsoleColor.Blue;
+                }
+                else if (suspicionLevel > 1)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("This file is highly suspicous: " + filePath);
+                    Console.ForegroundColor = ConsoleColor.Blue;
+                }
+
         Console.WriteLine("Scan completed.");
         Console.WriteLine("Press any key to return to the main menu...");
         Console.ReadKey();
