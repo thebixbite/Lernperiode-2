@@ -74,7 +74,10 @@ LookForSpecific-Teil habe ich beendet und es ist funktionierbar. Ich habe noch d
 
 
 # 4.12.2026
-- [ ] Neue Dateitypen für doubleExtensions eingeben.
-- [ ] Ganze Code sortieren und Kommentare hinzufügen.
-- [ ] Der Code zu .exe file umwandeln.
+- [x] Neue Dateitypen für doubleExtensions eingeben.
+- [x] Ganze Code sortieren und Kommentare hinzufügen.
+- [x] Der Code zu .exe file umwandeln.
+- [ ] Die Namen und Texten erneuern und verbessern.
+
+DoubleExtensions habe ich neue Dateitypen eingegeben. Ich habe Kommentare in der ganze Program hinzugefügt. Der Code ist jetzt auch ein exe. file und kann allein funktionieren. Als Hausaufgabe werde ich die Namen und Texten der Program verbessern.
       
