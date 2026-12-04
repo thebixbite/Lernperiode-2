@@ -6,7 +6,7 @@ using System.Windows.Forms;
 class Program
 {
     [STAThread]
-    static void Main()
+    static void Main()      // Menu
     {
         while (true)
         {
@@ -33,7 +33,7 @@ class Program
             Console.WriteLine("[6] Exit");
 
             Console.SetCursorPosition(0, 10);
-            string choice = Console.ReadLine() ?? string.Empty;
+            string choice = Console.ReadLine();
 
             if (choice == "1")
             {
@@ -51,13 +51,13 @@ class Program
             {
                 LookForSpecificFiles();
             }
-            else if (choice == "5")
+            else if (choice == "5")      // Information Page
             {
                 Console.Clear();
                 Console.ForegroundColor = ConsoleColor.Yellow;
-                Console.WriteLine("This scanner is designed to detect suspicious files and potential threats on your system.");
-                Console.WriteLine("It scans folders for files that may contain malicious content or exhibit unusual behavior.");
-                Console.WriteLine("This scanner only checks file metadata and does not inspect file contents.");
+                Console.WriteLine("This scanner is designed to detect suspicious files on your system.");
+                Console.WriteLine("It scans folders for files that may contain malicious content.");
+                Console.WriteLine("This scanner only checks file information and does not inspect inside the file.");
                 Console.WriteLine("Please note that this is just a scanner and every suspicious file does not mean that it is a malware.");
                 Console.WriteLine("Always verify the files before taking any action.");
                 Console.WriteLine("Yellow means low risk and red means high risk.");
@@ -74,11 +74,11 @@ class Program
         }
     }
 
-    static void ExecuteQuickScan()
+    static void ExecuteQuickScan()          // Quick-Scan
     {
         Console.Clear();
 
-        List<string> criticalFolders = new List<string>
+        List<string> criticalFolders = new List<string>             // List of folders to scan
         {
             Environment.GetFolderPath(Environment.SpecialFolder.System),
             Path.GetTempPath(),
@@ -103,30 +103,30 @@ class Program
             {
                 string[] filePaths = Directory.GetFiles(folder);
 
-                foreach (string filePath in filePaths)
+                foreach (string filePath in filePaths)             // Checks and gives danger level to files
                 {
-                    int suspicionLevel = 0;
+                    int dangerLevel = 0;
 
-                    suspicionLevel += ContainsSuspiciousKeywords(filePath);
+                    dangerLevel += SuspiciousWordsOrExtensions(filePath);
 
 
-                    if (HasStrangeStructureOrAnomalies(filePath))
+                    if (OddOrIrregular(filePath))
                     {
-                        suspicionLevel++;
+                        dangerLevel++;
                     }
 
                     if (doubleExtension(filePath))
                     {
-                        suspicionLevel += 2;
+                        dangerLevel += 2;
                     }
 
-                    if (suspicionLevel == 1)
+                    if (dangerLevel == 1)
                     {
                         Console.ForegroundColor = ConsoleColor.Yellow;
-                        Console.WriteLine("Suspicious file found: " + filePath);
+                        Console.WriteLine("Suspicious file found: " + filePath);         // Gives colour to the file based on danger level
                         Console.ForegroundColor = ConsoleColor.Blue;
                     }
-                    else if (suspicionLevel > 1)
+                    else if (dangerLevel > 1)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Highly suspicious file found: " + filePath);
@@ -134,7 +134,7 @@ class Program
                     }
                 }
             }
-            catch (UnauthorizedAccessException)
+            catch (UnauthorizedAccessException)             // Skips folders that aren't accessible
             {
                 Console.WriteLine("Skipping unauthorized folder: " + folder);
             }
@@ -149,7 +149,7 @@ class Program
         Console.ReadKey();
     }
 
-    static void ExecuteFullScan()
+    static void ExecuteFullScan()         // Full-Scan
     {
         Console.Clear();
         List<string> criticalFolders = new List<string>
@@ -190,27 +190,27 @@ class Program
 
                 foreach (string filePath in filePaths)
                 {
-                    int suspicionLevel = 0;
+                    int dangerLevel = 0;
 
-                    suspicionLevel += ContainsSuspiciousKeywords(filePath);
+                    dangerLevel += SuspiciousWordsOrExtensions(filePath);
 
-                    if (HasStrangeStructureOrAnomalies(filePath))
+                    if (OddOrIrregular(filePath))
                     {
-                        suspicionLevel++;
+                        dangerLevel++;
                     }
 
                     if (doubleExtension(filePath))
                     {
-                        suspicionLevel += 2;
+                        dangerLevel += 2;
                     }
 
-                    if (suspicionLevel == 1)
+                    if (dangerLevel == 1)
                     {
                         Console.ForegroundColor = ConsoleColor.Yellow;
                         Console.WriteLine("Suspicious file found: " + filePath);
                         Console.ForegroundColor = ConsoleColor.Blue;
                     }
-                    if (suspicionLevel > 1)
+                    if (dangerLevel > 1)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Highly suspicious file found: " + filePath);
@@ -233,11 +233,11 @@ class Program
         Console.ReadKey();
     }
 
-    static void ExecuteCustomScan()
+    static void ExecuteCustomScan()         // Custom-Scan
     {
         Console.Clear();
 
-        using (var dialog = new FolderBrowserDialog())
+        using (var dialog = new FolderBrowserDialog())         // Opens expolerer to select folder to scan
         {
             DialogResult result = dialog.ShowDialog();
             if (result == DialogResult.OK && !string.IsNullOrEmpty(dialog.SelectedPath))
@@ -254,28 +254,28 @@ class Program
 
                         foreach (string filePath in filePaths)
                         {
-                            int suspicionLevel = 0;
+                            int dangerLevel = 0;
 
-                            suspicionLevel += ContainsSuspiciousKeywords(filePath);                         
+                            dangerLevel += SuspiciousWordsOrExtensions(filePath);                         
                             
 
-                            if (HasStrangeStructureOrAnomalies(filePath))
+                            if (OddOrIrregular(filePath))
                             {
-                                suspicionLevel++;
+                                dangerLevel++;
                             }
 
                             if (doubleExtension(filePath))
                             {
-                                suspicionLevel+= 2;
+                                dangerLevel+= 2;
                             }
 
-                            if (suspicionLevel == 1)
+                            if (dangerLevel == 1)
                             {
                                 Console.ForegroundColor = ConsoleColor.Yellow;
                                 Console.WriteLine("Suspicious file found: " + filePath);
                                 Console.ForegroundColor = ConsoleColor.Blue;
                             }
-                            else if (suspicionLevel > 1)
+                            else if (dangerLevel > 1)
                             {
                                 Console.ForegroundColor = ConsoleColor.Red;
                                 Console.WriteLine("Highly suspicious file found: " + filePath);
@@ -304,7 +304,7 @@ class Program
     {
         Console.Clear();
         Console.WriteLine("Enter or drag the file to scan: ");
-        string filePath = (Console.ReadLine() ?? string.Empty).Trim().Trim('"');
+        string filePath = Console.ReadLine().Trim('"');         // Reads the file path from the user and removes any surrounding quotes
 
         if (string.IsNullOrWhiteSpace(filePath))
         {
@@ -319,28 +319,28 @@ class Program
             return;
         }
 
-                int suspicionLevel = 0;
+                int dangerLevel = 0;
 
-                suspicionLevel += ContainsSuspiciousKeywords(filePath);
+                dangerLevel += SuspiciousWordsOrExtensions(filePath);
 
 
-                if (HasStrangeStructureOrAnomalies(filePath))
+                if (OddOrIrregular(filePath))
                 {
-                    suspicionLevel++;
+                    dangerLevel++;
                 }
 
                 if (doubleExtension(filePath))
                 {
-                    suspicionLevel += 2;
+                    dangerLevel += 2;
                 }
 
-                if (suspicionLevel == 1)
+                if (dangerLevel == 1)
                 {
                     Console.ForegroundColor = ConsoleColor.Yellow;
                     Console.WriteLine("This file is suspicous: " + filePath);
                     Console.ForegroundColor = ConsoleColor.Blue;
                 }
-                else if (suspicionLevel > 1)
+                else if (dangerLevel > 1)
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("This file is highly suspicous: " + filePath);
@@ -353,7 +353,7 @@ class Program
     }
 
 
-    static int ContainsSuspiciousKeywords(string filePath)
+    static int SuspiciousWordsOrExtensions(string filePath)         // Lists the words and extensions that may be a malware
     {
         string fileName = Path.GetFileName(filePath).ToLower();
 
@@ -379,7 +379,7 @@ class Program
          return 0;
     }
 
-    static bool HasStrangeStructureOrAnomalies(string filePath)
+    static bool OddOrIrregular(string filePath)          // Lists the odd or irregular files that may be a malware
     {
         FileInfo fileInfo = new FileInfo(filePath);
         if (fileInfo.Length > 100000000000)
@@ -389,7 +389,7 @@ class Program
         return false;
     }
 
-    static bool doubleExtension(string filePath)
+    static bool doubleExtension(string filePath)         // Lists the double extensions
     {
             string fileName = Path.GetFileName(filePath);
 
