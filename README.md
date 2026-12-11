@@ -83,7 +83,19 @@ DoubleExtensions habe ich neue Dateitypen eingegeben. Ich habe Kommentare in der
 Als Hausaufhabe habe ich noch einige Namen geändert. Viele sieht schon gut aus aber ich kann noch einige in die Nächste Unterrichten ändern.
 
 # 11.12.2026
-- [ ] Der Program zeigt manchmal zu viele Sachen als "Suspicous", sogar die sichere. Ich werde das ändern.
-- [ ] Quick-Scan überspringt einige Folders, das werde ich lösen.
-- [ ] Neue Sachen in OddOrIrregular eingeben.
-- [ ] Ganze Code sortieren.
+- [x] Der Program zeigt manchmal zu viele Sachen als "Suspicious", sogar die sichere. Ich werde das ändern.
+- [x] Quick-Scan überspringt einige Folders, das werde ich lösen.
+- [x] Neue Sachen in OddOrIrregular eingeben.
+- [x] Ganze Code sortieren.
+- [ ] "Reasons" beenden.
+- [ ] Farben ändern.
+
+Mit einer Punkt vor "http" könnte ich viel von der unnötige "Suspicious" gezeigene Sachen lösen. Bei OddOrIrregular-Teil habe ich eine Datum-Method eingegeben. Jetzt kann man auch sehen, wie alt eine Datei ist. Ich habe noch die Texte geändert. Die Texte wie "Suspicious file found" habe ich in die Methoden bewogen. Jetzt zeigt es auch die Texte so: "Suspicious file found. Reason: ...". Dieser Teil ist noch nicht fertig und das werde ich als Hausaufgabe fertig erledigen. Auch die Farben muss ich noch fertig erledigen, sodass die normale Texte licht Blau aussehen können.
+
+
+# 18.12.2026
+- [ ] Wenn es keine verdächtige Dateien gibt, wird der Program so etwas zeigen "Scan completed. No threats found".
+- [ ] CustomScan-Teil hat eine Stronierungsproblem, das werde ich lösen.
+- [ ] Fehlern suchen und alles debuggen.
+- [ ] Projekt abschliessen.
+
