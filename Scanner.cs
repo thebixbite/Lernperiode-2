@@ -51,17 +51,18 @@ class Program
             {
                 LookForSpecificFiles();
             }
-            else if (choice == "5")      // Information Page
+            else if (choice == "5")          // Information Page
             {
                 Console.Clear();
-                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.ForegroundColor = ConsoleColor.Cyan;
                 Console.WriteLine("This scanner is designed to detect suspicious files on your system.");
                 Console.WriteLine("It scans folders for files that may contain malicious content.");
                 Console.WriteLine("This scanner only checks file information and does not inspect inside the file.");
                 Console.WriteLine("Please note that this is just a scanner and every suspicious file does not mean that it is a malware.");
-                Console.WriteLine("Always verify the files before taking any action.");
+                Console.WriteLine("Always check the detected files before taking any action.");
+                Console.WriteLine("You can change the names in the SuspiciousWordsOrExtensions method to add or remove words and extensions that you want to scan for.");
                 Console.WriteLine("Yellow means low risk and red means high risk.");
-                Console.SetCursorPosition(0, 7);
+                Console.SetCursorPosition(0, 9);
                 Console.WriteLine("Press any key to return to the main menu...");
                 Console.ForegroundColor = ConsoleColor.Blue;
                 Console.ReadKey();
@@ -109,27 +110,24 @@ class Program
 
                     danger += SuspiciousWordsOrExtensions(filePath);
 
+                    danger += DoubleExtension(filePath);
 
                     if (OddOrIrregular(filePath))
                     {
                         danger++;
                     }
 
-                    if (doubleExtension(filePath))
-                    {
-                        danger += 2;
-                    }
 
                     if (danger == 1)
                     {
                         Console.ForegroundColor = ConsoleColor.Yellow;
-                        Console.WriteLine("Suspicious file found: " + filePath);         // Gives colour to the file based on danger level
+                        Console.WriteLine(filePath);         // Gives colour to the file based on danger level
                         Console.ForegroundColor = ConsoleColor.Blue;
                     }
                     else if (danger > 1)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Highly suspicious file found: " + filePath);
+                        Console.WriteLine(filePath);
                         Console.ForegroundColor = ConsoleColor.Blue;
                     }
                 }
@@ -161,7 +159,6 @@ class Program
             Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads"),
             Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
             Environment.GetFolderPath(Environment.SpecialFolder.Startup),
             Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup),
@@ -194,26 +191,23 @@ class Program
 
                     danger += SuspiciousWordsOrExtensions(filePath);
 
+                    danger += DoubleExtension(filePath);
+
                     if (OddOrIrregular(filePath))
                     {
                         danger++;
                     }
 
-                    if (doubleExtension(filePath))
-                    {
-                        danger += 2;
-                    }
-
                     if (danger == 1)
                     {
                         Console.ForegroundColor = ConsoleColor.Yellow;
-                        Console.WriteLine("Suspicious file found: " + filePath);
+                        Console.WriteLine(filePath);
                         Console.ForegroundColor = ConsoleColor.Blue;
                     }
                     if (danger > 1)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Highly suspicious file found: " + filePath);
+                        Console.WriteLine(filePath);
                         Console.ForegroundColor = ConsoleColor.Blue;
                     }
                 }
@@ -256,29 +250,25 @@ class Program
                         {
                             int danger = 0;
 
-                            danger += SuspiciousWordsOrExtensions(filePath);                         
-                            
+                            danger += SuspiciousWordsOrExtensions(filePath);
+
+                            danger += DoubleExtension(filePath);
 
                             if (OddOrIrregular(filePath))
                             {
-                                danger++;
-                            }
-
-                            if (doubleExtension(filePath))
-                            {
-                                danger+= 2;
+                                danger++;   
                             }
 
                             if (danger == 1)
                             {
                                 Console.ForegroundColor = ConsoleColor.Yellow;
-                                Console.WriteLine("Suspicious file found: " + filePath);
+                                Console.WriteLine(filePath);
                                 Console.ForegroundColor = ConsoleColor.Blue;
                             }
                             else if (danger > 1)
                             {
                                 Console.ForegroundColor = ConsoleColor.Red;
-                                Console.WriteLine("Highly suspicious file found: " + filePath);
+                                Console.WriteLine(filePath);
                                 Console.ForegroundColor = ConsoleColor.Blue;
                             }
                         }
@@ -323,27 +313,24 @@ class Program
 
                 danger += SuspiciousWordsOrExtensions(filePath);
 
+                danger += DoubleExtension(filePath);
 
                 if (OddOrIrregular(filePath))
                 {
                     danger++;
                 }
 
-                if (doubleExtension(filePath))
-                {
-                    danger += 2;
-                }
 
                 if (danger == 1)
                 {
                     Console.ForegroundColor = ConsoleColor.Yellow;
-                    Console.WriteLine("This file is suspicous: " + filePath);
+                    Console.WriteLine(filePath);
                     Console.ForegroundColor = ConsoleColor.Blue;
                 }
                 else if (danger > 1)
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("This file is highly suspicous: " + filePath);
+                    Console.WriteLine(filePath);
                     Console.ForegroundColor = ConsoleColor.Blue;
                 }
 
@@ -355,12 +342,15 @@ class Program
 
     static int SuspiciousWordsOrExtensions(string filePath)         // Lists the words and extensions that may be a malware
     {
-        string fileName = Path.GetFileName(filePath).ToLower();
+        string fileName = Path.GetFileName(filePath);
 
-         if (fileName.Contains("http", StringComparison.OrdinalIgnoreCase)
+         if (fileName.Contains(".http", StringComparison.OrdinalIgnoreCase)
             || fileName.Contains(".crypto", StringComparison.OrdinalIgnoreCase)
             || fileName.Contains(".locked", StringComparison.OrdinalIgnoreCase))
          {
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("Suspicous file found. Reason: File name contains suspicious words or extensions:");
+            Console.ForegroundColor = ConsoleColor.Blue;
             return 2;
          }
 
@@ -373,6 +363,9 @@ class Program
             || fileName.Contains(".chm", StringComparison.OrdinalIgnoreCase)
             || fileName.Contains(".hta", StringComparison.OrdinalIgnoreCase))
          {
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("Suspicous file found. Reason: File name contains suspicious words or extensions:");
+            Console.ForegroundColor = ConsoleColor.Blue;
             return 1;
          }
 
@@ -384,16 +377,29 @@ class Program
         FileInfo fileInfo = new FileInfo(filePath);
         if (fileInfo.Length > 100000000000)
             {
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("Suspicous file found. Reason: File is suspiciously big:");
+            Console.ForegroundColor = ConsoleColor.Blue;
             return true;
         }
+
+        if (fileInfo.CreationTimeUtc.Year < 2000)
+        {
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("Suspicous file found. Reason: File is too old:");
+            Console.ForegroundColor = ConsoleColor.Blue;
+            return true;
+        }
+
         return false;
     }
 
-    static bool doubleExtension(string filePath)         // Lists the double extensions
+    static int DoubleExtension(string filePath)         // Lists the double extensions
     {
             string fileName = Path.GetFileName(filePath);
 
-            return fileName.EndsWith(".pdf.exe", StringComparison.OrdinalIgnoreCase)
+      
+               if (fileName.EndsWith(".pdf.exe", StringComparison.OrdinalIgnoreCase)
                 || fileName.EndsWith(".doc.exe", StringComparison.OrdinalIgnoreCase)
                 || fileName.EndsWith(".docx.exe", StringComparison.OrdinalIgnoreCase)
                 || fileName.EndsWith(".jpg.exe", StringComparison.OrdinalIgnoreCase)
@@ -401,7 +407,18 @@ class Program
                 || fileName.EndsWith(".txt.exe", StringComparison.OrdinalIgnoreCase)
                 || fileName.EndsWith(".zip.exe", StringComparison.OrdinalIgnoreCase)
                 || fileName.EndsWith(".pdf.scr", StringComparison.OrdinalIgnoreCase)
-                || fileName.EndsWith(".jpg.scr", StringComparison.OrdinalIgnoreCase);
+                || fileName.EndsWith(".pdf.cmd", StringComparison.OrdinalIgnoreCase)
+                || fileName.EndsWith(".png.cmd", StringComparison.OrdinalIgnoreCase)
+                || fileName.EndsWith(".docx.cmd", StringComparison.OrdinalIgnoreCase)
+                || fileName.EndsWith(".jpg.scr", StringComparison.OrdinalIgnoreCase))
+               {
+
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.WriteLine("Suspicous file found. Reason: File has double extension:");
+                    Console.ForegroundColor = ConsoleColor.Blue;
+                    return 2;
+               }
+            return 0;
     }
 }
 
