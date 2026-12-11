@@ -105,28 +105,28 @@ class Program
 
                 foreach (string filePath in filePaths)             // Checks and gives danger level to files
                 {
-                    int dangerLevel = 0;
+                    int danger = 0;
 
-                    dangerLevel += SuspiciousWordsOrExtensions(filePath);
+                    danger += SuspiciousWordsOrExtensions(filePath);
 
 
                     if (OddOrIrregular(filePath))
                     {
-                        dangerLevel++;
+                        danger++;
                     }
 
                     if (doubleExtension(filePath))
                     {
-                        dangerLevel += 2;
+                        danger += 2;
                     }
 
-                    if (dangerLevel == 1)
+                    if (danger == 1)
                     {
                         Console.ForegroundColor = ConsoleColor.Yellow;
                         Console.WriteLine("Suspicious file found: " + filePath);         // Gives colour to the file based on danger level
                         Console.ForegroundColor = ConsoleColor.Blue;
                     }
-                    else if (dangerLevel > 1)
+                    else if (danger > 1)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Highly suspicious file found: " + filePath);
@@ -190,27 +190,27 @@ class Program
 
                 foreach (string filePath in filePaths)
                 {
-                    int dangerLevel = 0;
+                    int danger = 0;
 
-                    dangerLevel += SuspiciousWordsOrExtensions(filePath);
+                    danger += SuspiciousWordsOrExtensions(filePath);
 
                     if (OddOrIrregular(filePath))
                     {
-                        dangerLevel++;
+                        danger++;
                     }
 
                     if (doubleExtension(filePath))
                     {
-                        dangerLevel += 2;
+                        danger += 2;
                     }
 
-                    if (dangerLevel == 1)
+                    if (danger == 1)
                     {
                         Console.ForegroundColor = ConsoleColor.Yellow;
                         Console.WriteLine("Suspicious file found: " + filePath);
                         Console.ForegroundColor = ConsoleColor.Blue;
                     }
-                    if (dangerLevel > 1)
+                    if (danger > 1)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Highly suspicious file found: " + filePath);
@@ -254,28 +254,28 @@ class Program
 
                         foreach (string filePath in filePaths)
                         {
-                            int dangerLevel = 0;
+                            int danger = 0;
 
-                            dangerLevel += SuspiciousWordsOrExtensions(filePath);                         
+                            danger += SuspiciousWordsOrExtensions(filePath);                         
                             
 
                             if (OddOrIrregular(filePath))
                             {
-                                dangerLevel++;
+                                danger++;
                             }
 
                             if (doubleExtension(filePath))
                             {
-                                dangerLevel+= 2;
+                                danger+= 2;
                             }
 
-                            if (dangerLevel == 1)
+                            if (danger == 1)
                             {
                                 Console.ForegroundColor = ConsoleColor.Yellow;
                                 Console.WriteLine("Suspicious file found: " + filePath);
                                 Console.ForegroundColor = ConsoleColor.Blue;
                             }
-                            else if (dangerLevel > 1)
+                            else if (danger > 1)
                             {
                                 Console.ForegroundColor = ConsoleColor.Red;
                                 Console.WriteLine("Highly suspicious file found: " + filePath);
@@ -319,28 +319,28 @@ class Program
             return;
         }
 
-                int dangerLevel = 0;
+                int danger = 0;
 
-                dangerLevel += SuspiciousWordsOrExtensions(filePath);
+                danger += SuspiciousWordsOrExtensions(filePath);
 
 
                 if (OddOrIrregular(filePath))
                 {
-                    dangerLevel++;
+                    danger++;
                 }
 
                 if (doubleExtension(filePath))
                 {
-                    dangerLevel += 2;
+                    danger += 2;
                 }
 
-                if (dangerLevel == 1)
+                if (danger == 1)
                 {
                     Console.ForegroundColor = ConsoleColor.Yellow;
                     Console.WriteLine("This file is suspicous: " + filePath);
                     Console.ForegroundColor = ConsoleColor.Blue;
                 }
-                else if (dangerLevel > 1)
+                else if (danger > 1)
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("This file is highly suspicous: " + filePath);
