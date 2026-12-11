@@ -69,7 +69,7 @@ Ich habe herausgefunden, dass der Problem doubleExtensions ist und habe noch die
 - [x] Verschiedene Farben für verschiedene verdächtige Dateien eingeben.
 - [x] Informationenseite verbessern und neue Informationen eingeben.
 
-DoubleExtensions habe ich fertig programmiert aber ich kann immer noch neue Dateitypen hineingeben. Es zeigt jetzt verschiedene Farben für verschiedene verdächtige Dateitypen. Ich bın fast fertg mit LookForSpecific-Teil aber es scannt noch nicht. Ich werde noch als Hausaufgabe dieses Teil beenden und Informationsseite verbessern.
+DoubleExtensions habe ich fertig programmiert aber ich kann immer noch neue Dateitypen hineingeben. Es zeigt jetzt verschiedene Farben für verschiedene verdächtige Dateitypen. Ich bin fast fertg mit LookForSpecific-Teil aber es scannt noch nicht. Ich werde noch als Hausaufgabe dieses Teil beenden und Informationsseite verbessern.
 LookForSpecific-Teil habe ich beendet und es ist funktionierbar. Ich habe noch die Informationenseite habe ich verbessert und neue Infos eingegeben.
 
 
