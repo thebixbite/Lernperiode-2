@@ -1,4 +1,17 @@
 # Lernperiode---2
+
+## fertiges Projekt
+
+Meine Projekt ist ein Scanner, wo der Program der Computer auf Console scannt. Es gibt vier Teile: Quick-Scan, Full-Scan, Custom-Scan und LookforSpecificFiles. Der Quick-Scan durchsucht bestimmte Ordner auf dem Computer und zeigt auf, was an den gefundenen Dateien jeweils verdächtig ist. Der Full-Scan funktioniert ähnlich wie der Quick-Scan, umfasst jedoch eine weitaus grössere Anzahl an Ordnern. Beim Custom-Scan wird der jeweils ausgewählte Ordner durchsucht, wobei Unterordner jedoch nicht einbezogen werden. Die Funktion „LookForSpecificFiles“ prüft hingegen lediglich, ob eine spezifische, ausgewählte Datei verdächtig ist. Da die Bewertung der Verdachtsniveau ausschliesslich auf externen Eigenschaften der Datei (wie Name, Dateiendung, Datum usw.) basiert, können auch Dateien als verdächtig markiert werden, die gar nicht verdächtig sind.
+
+<img width="886" height="517" alt="image" src="https://github.com/user-attachments/assets/ee959a60-a377-4687-9e20-337a5480c07d" />
+<img width="992" height="485" alt="image" src="https://github.com/user-attachments/assets/8174f833-15d5-4215-88c1-8edc058fa934" />
+
+
+
+
+
+
 Grob-Planung
 
 
@@ -94,8 +107,8 @@ Mit einer Punkt vor "http" könnte ich viel von der unnötige "Suspicious" gezei
 
 
 # 18.12.2026
-- [ ] Wenn es keine verdächtige Dateien gibt, wird der Program so etwas zeigen "Scan completed. No threats found".
-- [ ] CustomScan-Teil hat eine Stronierungsproblem, das werde ich lösen.
-- [ ] Fehlern suchen und alles debuggen.
-- [ ] Projekt abschliessen.
+- [x] Wenn es keine verdächtige Dateien gibt, wird der Program so etwas zeigen "Scan completed. No threats found".
+- [x] CustomScan-Teil hat eine Stronierungsproblem, das werde ich lösen.
+- [x] Fehlern suchen und alles debuggen.
+- [x] Projekt abschliessen.
 
