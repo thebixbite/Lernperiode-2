@@ -62,7 +62,8 @@ class Program
                 Console.WriteLine("Always check the detected files before taking any action.");
                 Console.WriteLine("You can change the names in the SuspiciousWordsOrExtensions method to add or remove words and extensions that you want to scan for.");
                 Console.WriteLine("Yellow means low risk and red means high risk.");
-                Console.SetCursorPosition(0, 9);
+                Console.WriteLine("Note: Custom-Scan only scans the selected folder and does not scan subfolders.");
+                Console.SetCursorPosition(0, 10);
                 Console.WriteLine("Press any key to return to the main menu...");
                 Console.ForegroundColor = ConsoleColor.Blue;
                 Console.ReadKey();
@@ -77,17 +78,23 @@ class Program
 
     static void ExecuteQuickScan()          // Quick-Scan
     {
+        bool suspiciousFile = false;
+
         Console.Clear();
 
         List<string> criticalFolders = new List<string>             // List of folders to scan
         {
             Environment.GetFolderPath(Environment.SpecialFolder.System),
+            Environment.GetFolderPath(Environment.SpecialFolder.SystemX86),
+            Environment.GetFolderPath(Environment.SpecialFolder.Windows),
             Path.GetTempPath(),
+            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),"Downloads"),
-            Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+            Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
+            Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
         };
 
         foreach (string folder in criticalFolders)
@@ -120,12 +127,15 @@ class Program
 
                     if (danger == 1)
                     {
+                        suspiciousFile = true;
                         Console.ForegroundColor = ConsoleColor.Yellow;
-                        Console.WriteLine(filePath);         // Gives colour to the file based on danger level
+                        Console.WriteLine(filePath);                   // Gives colour to the file based on danger level
+                        System.Threading.Thread.Sleep(50);
                         Console.ForegroundColor = ConsoleColor.Blue;
                     }
                     else if (danger > 1)
                     {
+                        suspiciousFile = true;
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine(filePath);
                         Console.ForegroundColor = ConsoleColor.Blue;
@@ -142,6 +152,10 @@ class Program
                     "Skipping unavailable folder: " + folder);
             }
         }
+        if (!suspiciousFile)
+        {
+            Console.WriteLine("No suspicious files found.");
+        }
         Console.WriteLine("Scan completed.");
         Console.WriteLine("Press any key to return to the main menu...");
         Console.ReadKey();
@@ -149,26 +163,46 @@ class Program
 
     static void ExecuteFullScan()         // Full-Scan
     {
+        bool suspiciousFile = false;
         Console.Clear();
         List<string> criticalFolders = new List<string>
         {
             Environment.GetFolderPath(Environment.SpecialFolder.System),
+            Environment.GetFolderPath(Environment.SpecialFolder.SystemX86),
+            Environment.GetFolderPath(Environment.SpecialFolder.Windows),
             Path.GetTempPath(),
+            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads"),
-            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
             Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+            Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
+            Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonDocuments),
+            Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonPictures),
+            Environment.GetFolderPath(Environment.SpecialFolder.MyMusic),
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonMusic),
+            Environment.GetFolderPath(Environment.SpecialFolder.MyVideos),
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonVideos),
+            Environment.GetFolderPath(Environment.SpecialFolder.Favorites),
+            Environment.GetFolderPath(Environment.SpecialFolder.Recent),
+            Environment.GetFolderPath(Environment.SpecialFolder.SendTo),
+            Environment.GetFolderPath(Environment.SpecialFolder.Templates),
+            Environment.GetFolderPath(Environment.SpecialFolder.StartMenu),
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonStartMenu),
+            Environment.GetFolderPath(Environment.SpecialFolder.Programs),
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms),
             Environment.GetFolderPath(Environment.SpecialFolder.Startup),
             Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup),
             Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
             Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
-            Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
-            Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
-            Environment.GetFolderPath(Environment.SpecialFolder.MyMusic),
-            Environment.GetFolderPath(Environment.SpecialFolder.MyVideos),
-            Environment.GetFolderPath(Environment.SpecialFolder.PrinterShortcuts),
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFiles),
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFilesX86),
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory),
+            Environment.GetFolderPath(Environment.SpecialFolder.Fonts),
+            Environment.GetFolderPath(Environment.SpecialFolder.AdminTools),
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonAdminTools)
         };
 
         foreach (string folder in criticalFolders)
@@ -200,12 +234,15 @@ class Program
 
                     if (danger == 1)
                     {
+                        suspiciousFile = true;
                         Console.ForegroundColor = ConsoleColor.Yellow;
                         Console.WriteLine(filePath);
+                        System.Threading.Thread.Sleep(50);
                         Console.ForegroundColor = ConsoleColor.Blue;
                     }
                     if (danger > 1)
                     {
+                        suspiciousFile = true;
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine(filePath);
                         Console.ForegroundColor = ConsoleColor.Blue;
@@ -218,9 +255,12 @@ class Program
             }
             catch (IOException)
             {
-                Console.WriteLine(
-                    "Skipping unavailable folder: " + folder);
+                Console.WriteLine("Skipping unavailable folder: " + folder);
             }
+        }
+        if (!suspiciousFile)
+        {
+            Console.WriteLine("No suspicious files found.");
         }
         Console.WriteLine("Scan completed.");
         Console.WriteLine("Press any key to return to the main menu...");
@@ -230,6 +270,8 @@ class Program
     static void ExecuteCustomScan()         // Custom-Scan
     {
         Console.Clear();
+
+        bool suspiciousFile = false;
 
         using (var dialog = new FolderBrowserDialog())         // Opens expolerer to select folder to scan
         {
@@ -261,12 +303,15 @@ class Program
 
                             if (danger == 1)
                             {
+                                suspiciousFile = true;
                                 Console.ForegroundColor = ConsoleColor.Yellow;
                                 Console.WriteLine(filePath);
+                                System.Threading.Thread.Sleep(50);
                                 Console.ForegroundColor = ConsoleColor.Blue;
                             }
                             else if (danger > 1)
                             {
+                                suspiciousFile = true;
                                 Console.ForegroundColor = ConsoleColor.Red;
                                 Console.WriteLine(filePath);
                                 Console.ForegroundColor = ConsoleColor.Blue;
@@ -285,6 +330,10 @@ class Program
             }
         }
         Console.WriteLine("Scan completed.");
+        if (suspiciousFile == false)
+        {
+            Console.WriteLine("No suspicious files found.");
+        }
         Console.WriteLine("Press any key to return to the main menu...");
         Console.ReadKey();
     }
@@ -334,9 +383,9 @@ class Program
                     Console.ForegroundColor = ConsoleColor.Blue;
                 }
 
-        Console.WriteLine("Scan completed.");
-        Console.WriteLine("Press any key to return to the main menu...");
-        Console.ReadKey();
+                    Console.WriteLine("Scan completed.");
+                    Console.WriteLine("Press any key to return to the main menu...");
+                    Console.ReadKey();
     }
 
 
@@ -349,7 +398,7 @@ class Program
             || fileName.Contains(".locked", StringComparison.OrdinalIgnoreCase))
          {
             Console.ForegroundColor = ConsoleColor.Cyan;
-            Console.WriteLine("Suspicous file found. Reason: File name contains suspicious words or extensions:");
+            Console.WriteLine("Suspicious file found. Reason: File name contains suspicious words or extensions:");
             Console.ForegroundColor = ConsoleColor.Blue;
             return 2;
          }
@@ -364,7 +413,7 @@ class Program
             || fileName.Contains(".hta", StringComparison.OrdinalIgnoreCase))
          {
             Console.ForegroundColor = ConsoleColor.Cyan;
-            Console.WriteLine("Suspicous file found. Reason: File name contains suspicious words or extensions:");
+            Console.WriteLine("Suspicious file found. Reason: File name contains suspicious words or extensions:");
             Console.ForegroundColor = ConsoleColor.Blue;
             return 1;
          }
@@ -378,7 +427,7 @@ class Program
         if (fileInfo.Length > 100000000000)
             {
             Console.ForegroundColor = ConsoleColor.Cyan;
-            Console.WriteLine("Suspicous file found. Reason: File is suspiciously big:");
+            Console.WriteLine("Suspicious file found. Reason: File is suspiciously big:");
             Console.ForegroundColor = ConsoleColor.Blue;
             return true;
         }
@@ -386,7 +435,7 @@ class Program
         if (fileInfo.CreationTimeUtc.Year < 2000)
         {
             Console.ForegroundColor = ConsoleColor.Cyan;
-            Console.WriteLine("Suspicous file found. Reason: File is too old:");
+            Console.WriteLine("Suspicious file found. Reason: File is too old:");
             Console.ForegroundColor = ConsoleColor.Blue;
             return true;
         }
@@ -414,7 +463,7 @@ class Program
                {
 
                     Console.ForegroundColor = ConsoleColor.Cyan;
-                    Console.WriteLine("Suspicous file found. Reason: File has double extension:");
+                    Console.WriteLine("Suspicious file found. Reason: File has double extension:");
                     Console.ForegroundColor = ConsoleColor.Blue;
                     return 2;
                }
