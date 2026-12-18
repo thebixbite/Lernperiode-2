@@ -87,8 +87,8 @@ Als Hausaufhabe habe ich noch einige Namen geändert. Viele sieht schon gut aus 
 - [x] Quick-Scan überspringt einige Folders, das werde ich lösen.
 - [x] Neue Sachen in OddOrIrregular eingeben.
 - [x] Ganze Code sortieren.
-- [ ] "Reasons" beenden.
-- [ ] Farben ändern.
+- [x] "Reasons" beenden.
+- [x] Farben ändern.
 
 Mit einer Punkt vor "http" könnte ich viel von der unnötige "Suspicious" gezeigene Sachen lösen. Bei OddOrIrregular-Teil habe ich eine Datum-Method eingegeben. Jetzt kann man auch sehen, wie alt eine Datei ist. Ich habe noch die Texte geändert. Die Texte wie "Suspicious file found" habe ich in die Methoden bewogen. Jetzt zeigt es auch die Texte so: "Suspicious file found. Reason: ...". Dieser Teil ist noch nicht fertig und das werde ich als Hausaufgabe fertig erledigen. Auch die Farben muss ich noch fertig erledigen, sodass die normale Texte licht Blau aussehen können.
 
